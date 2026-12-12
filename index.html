@@ -2,6 +2,7 @@
 <html>
 <head>
 	<meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Pengfei Ren</title>
 	<meta content="Pengfei Ren, PengfeiRen96.github.io" name="keywords" />
 	<style media="screen" type="text/css">html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, tt, var, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td {
@@ -47,6 +48,7 @@ body {
   position: relative;
   margin: 3em auto 2em auto;
   width: 900px;
+  max-width: calc(100% - 2rem);
   font-family: Lato, Verdana, Helvetica, sans-serif;
   font-size: 14px;
   background: #eee;
@@ -94,7 +96,7 @@ em, i {
 	font-style:italic;
 }
 
-div.section {
+.section {
   clear: both;
   margin-bottom: 1.5em;
   background: #eee;
@@ -104,7 +106,8 @@ div.spanner {
   clear: both;
 }
 
-div.paper {
+div.paper,
+.news-panel {
   clear: both;
   margin-top: 0.5em;
   margin-bottom: 1em;
@@ -121,6 +124,7 @@ img.paper {
   margin-bottom: 0.5em;
   float: left;
   width: 200px;
+  height: auto;
 }
 		
 img.clustrmaps-widget {
@@ -144,6 +148,119 @@ pre, code {
 div.paper pre {
   font-size: 0.9em;
 }
+
+.news-panel {
+  --news-row-height: 2.625rem;
+  display: flex;
+  flex-direction: column;
+  max-block-size: calc(8 * var(--news-row-height));
+  padding: 0;
+}
+
+.news-list {
+  list-style: none;
+}
+
+.news-list li {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: var(--news-row-height);
+  margin: 0;
+  padding: 0.55rem 0.875rem;
+  border-bottom: 1px solid #edf0f2;
+  line-height: 1.35;
+}
+
+.news-list time {
+  color: #535f6b;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.news-pinned {
+  flex: none;
+  max-block-size: calc(7 * var(--news-row-height));
+  overflow-y: auto;
+}
+
+.news-pinned li {
+  background: #f2f6fb;
+  font-weight: 700;
+}
+
+.news-pinned li::after {
+  content: "Pinned";
+  padding: 0.125rem 0.4rem;
+  border-radius: 0.25rem;
+  background: #e3edf8;
+  color: #244b77;
+  font-size: 0.6875rem;
+}
+
+.news-history {
+  min-block-size: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #91a0ae #f3f5f7;
+}
+
+.news-history:focus-visible {
+  outline: 2px solid #1772d0;
+  outline-offset: -2px;
+}
+
+@media (pointer: fine) {
+  .news-history[data-draggable] {
+    cursor: grab;
+  }
+
+  .news-history[data-dragging] {
+    cursor: grabbing;
+    user-select: none;
+  }
+}
+
+#profile {
+  min-height: 180px;
+  display: flow-root;
+}
+
+#profile-details {
+  padding-left: 12em;
+}
+
+@media (max-width: 600px) {
+  .news-list li {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    gap: 0.4rem;
+    padding-inline: 0.625rem;
+  }
+
+  #profile img {
+    margin: 0 1rem 0.5rem 0;
+  }
+
+  #profile-details {
+    padding-left: 0;
+  }
+
+  img.paper {
+    float: none;
+    display: block;
+    max-width: 100%;
+  }
+
+  div.paper div {
+    padding-left: 0;
+    overflow-wrap: anywhere;
+  }
+
+}
+
 </style>
 
 <link href="http://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css" /><!--<link href='http://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>--><!--<link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>--><!--<link href='http://fonts.googleapis.com/css?family=Yanone+Kaffeesatz' rel='stylesheet' type='text/css'>-->
@@ -168,10 +285,10 @@ div.paper pre {
 
 </script>
 <body>
-<div style="margin-bottom: 1em; border: 1px solid #ddd; background-color: #fff; padding: 1em; height: 180px;">
+<div id="profile" style="margin-bottom: 1em; border: 1px solid #ddd; background-color: #fff; padding: 1em;">
 <div style="margin: 0px auto; width: 100%;">
 <img title="Pengfei" style="float: left; padding-left: .01em; height: 140px;" src="pfren.jpg" />
-<div style="padding-left: 12em; vertical-align: top; height: 120px;"><span style="line-height: 150%; font-size: 20pt;">Pengfei Ren</span><br />
+<div id="profile-details"><span style="line-height: 150%; font-size: 20pt;">Pengfei Ren</span><br />
 <span><strong>Email</strong>: rpf@bupt.edu.cn</span> <br /> 
 <span>Pengfei Ren is a Associate Researcher of the School of Computer Science, Beijing University of Posts and Telecommunications (BUPT, China). Received Ph.D. degree from BUPT in 2023, advised by Prof. Jingyu Wang and Prof. Jianxin Liao. He has won the AAAI Distinguished Paper Award. His main research interests are computer vision, embodied intelligence, and human-computer interaction, especially 3D hand reconstruction and dexterous grasping. He has published more than 40 papers in top conferences and journals, including CVPR/ICCV/ECCV/NIPS/AAAI/MM/IJCAI/TIP, etc.
 </div>
@@ -185,49 +302,157 @@ div.paper pre {
    <a href="https://www.researchgate.net/profile/Ren-Pengfei" target="_blank"> Researchgate </a>
 </p>
 
-<div style="clear: both;">
-<div class="section">
-  <h2>News</h2>
-  <div class="paper">
-    <ul>
-	<li> <font color="#FF0000"> Apr, 2026: Three papers were selected as CVPR Highlights!</font> </li>
-	<li> <font color="#FF0000"> Mar, 2026: Seven papers have been accepted by CVPR 2026!</font> </li>
-	<li> Sep, 2025: Two papers have been accepted by NIPS 2025. </li>
-	<li> Jul, 2025: One papers have been accepted by MM 2025 Dataset.</font> </li>
-    <li> Jul, 2025: Two papers have been accepted by MM 2025.</font> </li>
-    <li> June, 2025: Two papers have been accepted by ICCV 2025.</font> </li>
-    <li> May, 2025: One paper has been accepted by IJCAI 2025.</font> </li>
-    <li> Feb, 2025: One paper has been accepted by CVPR 2025.</font> </li>
-    <li> Jan, 2025: One paper has been accepted by CSCW 2025.</font> </li>
-    <li> Aug, 2024: One paper has been accepted by ECCV 2024.</font> </li>
-    <li> Jun, 2024: One paper has been accepted by MM 2024.</font> </li>
-    <li> Apr, 2024: One paper has been accepted by IJCAI 2024.</font> </li>
-    <li> <font color="#FF0000">Apr, 2024: One paper was selected as Highlight by CVPR 2024!</font> </li>
-    <li> Feb, 2024: Two papers have been accepted by CVPR 2024.</font> </li>
-    <li> Dec, 2023: One paper has been accepted by AAAI 2024.</li>
-    <li> Dec, 2023: One paper has been accepted by ICASSP 2024.</li>
-    <li> <font color="#FF0000">Aug, 2023: DIR was selected as Oral by ICCV 2023!</font> </li>
-    <li> June, 2023: Two paper has been accepted by ICCV 2023.</li>
-    <li> <font color="#FF0000">June, 2023: RDFNet was selected as Oral by ECAI 2023!</font> </li>
-    <li> June, 2023: One paper has been accepted by ECAI 2023 .</li>
-    <li> <font color="#FF0000">Feb, 2023: IPNet won the Distinguished Paper Award of AAAI 2023 (0.13%, 12 of 8777 submissions)!</font> </li>	    
-    <li> Jan, 2023: IPNet was selected as Oral by AAAI 2023. </li>
-    <li> Jan, 2023: One paper has been accepted by WWW 2023. </li>
-    <li> Nov, 2022: One paper has been accepted by AAAI 2023. </li>
-    <li> Jul, 2022: One paper has been accepted by ECCV 2022. </li>
-    <li> May, 2022: One paper has been accepted by TIP 2022. </li>	    
-    <li> Mar, 2022: One paper has been accepted by CVPR 2022. </li>
-    </li>
+<section class="section" id="news" aria-labelledby="news-heading">
+  <h2 id="news-heading">News</h2>
+  <div class="news-panel">
+    <ul class="news-list news-pinned" role="list" aria-label="Pinned news"></ul>
+    <ul class="news-list news-history" role="list" aria-label="News history" tabindex="0">
+      <!-- Add data-pinned to keep an entry visible above the scrolling history. -->
+      <li data-pinned><time datetime="2026-12">Dec 2026</time><span>Five papers accepted at <a href="#aaai-2027">AAAI 2027</a>.</span></li>
+      <li data-pinned><time datetime="2026-07">Jul 2026</time><span>Two papers accepted at <a href="#mm-2026">ACM MM 2026</a>.</span></li>
+      <li><time datetime="2026-04">Apr 2026</time><span><strong>Three papers selected as CVPR 2026 Highlights.</strong></span></li>
+      <li><time datetime="2026-03">Mar 2026</time><span>Seven papers accepted at CVPR 2026.</span></li>
+      <li><time datetime="2025-09">Sep 2025</time><span>Two papers accepted at NeurIPS 2025.</span></li>
+      <li><time datetime="2025-07">Jul 2025</time><span>One paper accepted to the ACM MM 2025 Dataset track.</span></li>
+      <li><time datetime="2025-07">Jul 2025</time><span>Two papers accepted at ACM MM 2025.</span></li>
+      <li><time datetime="2025-06">Jun 2025</time><span>Two papers accepted at ICCV 2025.</span></li>
+      <li><time datetime="2025-05">May 2025</time><span>One paper accepted at IJCAI 2025.</span></li>
+      <li><time datetime="2025-02">Feb 2025</time><span>One paper accepted at CVPR 2025.</span></li>
+      <li><time datetime="2025-01">Jan 2025</time><span>One paper accepted at CSCW 2025.</span></li>
+      <li><time datetime="2024-08">Aug 2024</time><span>One paper accepted at ECCV 2024.</span></li>
+      <li><time datetime="2024-06">Jun 2024</time><span>One paper accepted at ACM MM 2024.</span></li>
+      <li><time datetime="2024-04">Apr 2024</time><span>One paper accepted at IJCAI 2024.</span></li>
+      <li><time datetime="2024-04">Apr 2024</time><span><strong>One paper selected as a CVPR 2024 Highlight.</strong></span></li>
+      <li><time datetime="2024-02">Feb 2024</time><span>Two papers accepted at CVPR 2024.</span></li>
+      <li><time datetime="2023-12">Dec 2023</time><span>One paper accepted at AAAI 2024.</span></li>
+      <li><time datetime="2023-12">Dec 2023</time><span>One paper accepted at ICASSP 2024.</span></li>
+      <li><time datetime="2023-08">Aug 2023</time><span><strong>DIR selected for an oral presentation at ICCV 2023.</strong></span></li>
+      <li><time datetime="2023-06">Jun 2023</time><span>Two papers accepted at ICCV 2023.</span></li>
+      <li><time datetime="2023-06">Jun 2023</time><span><strong>RDFNet selected for an oral presentation at ECAI 2023.</strong></span></li>
+      <li><time datetime="2023-06">Jun 2023</time><span>One paper accepted at ECAI 2023.</span></li>
+      <li><time datetime="2023-02">Feb 2023</time><span><strong>IPNet won the AAAI 2023 Distinguished Paper Award (0.13%, 12 of 8777 submissions).</strong></span></li>
+      <li><time datetime="2023-01">Jan 2023</time><span>IPNet selected for an oral presentation at AAAI 2023.</span></li>
+      <li><time datetime="2023-01">Jan 2023</time><span>One paper accepted at WWW 2023.</span></li>
+      <li><time datetime="2022-11">Nov 2022</time><span>One paper accepted at AAAI 2023.</span></li>
+      <li><time datetime="2022-07">Jul 2022</time><span>One paper accepted at ECCV 2022.</span></li>
+      <li><time datetime="2022-05">May 2022</time><span>One paper accepted at TIP 2022.</span></li>
+      <li><time datetime="2022-03">Mar 2022</time><span>One paper accepted at CVPR 2022.</span></li>
     </ul>
   </div>
-</div>
-</div>
+</section>
+<script>
+  (() => {
+    const pinned = document.querySelector('.news-pinned');
+    const history = document.querySelector('.news-history');
+    pinned.append(...history.querySelectorAll('[data-pinned]'));
+    history.setAttribute('data-draggable', '');
+
+    let drag;
+    history.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a')) return;
+      if (event.clientX >= history.getBoundingClientRect().left + history.clientWidth) return;
+      if (history.scrollHeight <= history.clientHeight) return;
+
+      drag = { y: event.clientY, scrollTop: history.scrollTop };
+      history.setPointerCapture(event.pointerId);
+      history.setAttribute('data-dragging', '');
+      event.preventDefault();
+    });
+    history.addEventListener('pointermove', (event) => {
+      if (drag && history.hasPointerCapture(event.pointerId)) {
+        history.scrollTop = drag.scrollTop + drag.y - event.clientY;
+      }
+    });
+    history.addEventListener('lostpointercapture', () => {
+      drag = undefined;
+      history.removeAttribute('data-dragging');
+    });
+  })();
+</script>
 
 <div style="clear: both;">
 <div class="section">
 <h2 id="confpapers">Publications (* Co-first Author,  &#8225 Corresponding Author)</h2>
 
-	
+<div class="paper" id="aaai-2027">
+  <img class="paper" src="paper/make-contact-great-again.webp" width="560" height="264" alt="" loading="lazy" />
+  <div>
+    <strong>Make Contact Great Again: Toward Unified Interaction Prior for Dexterous Grasp Generation</strong><br />
+    Haochen Chang, <strong>Pengfei Ren</strong>, Haoyang Zhang, Tianhao Han, Yiwen Zhan, Liang Xie, Hongbo Chen, Erwei Yin<br />
+    AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, 2027<br />
+    <a href="https://cv.nirc.top/2026/make-contact-great-again-toward-unified-interaction-prior-for-dexterous-grasp-generation/">[Project]</a>
+  </div>
+  <div class="spanner"></div>
+</div>
+
+<div class="paper" id="GPDNet">
+  <img class="paper" src="paper/gpdnet.webp" width="560" height="213" alt="" loading="lazy" />
+  <div>
+    <strong>GPDNet: Bidirectional Joint-Muscle Alignment via Discrete Global Priors and Prior-Guided Residualization</strong><br />
+    Tengwei Li, <strong>Pengfei Ren</strong>, Chuan Tang, Zhou Xue<br />
+    AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, 2027<br />
+    <a href="https://cv.nirc.top/2026/gpdnet-bidirectional-joint-muscle-alignment-via-discrete-global-priors-and-prior-guided-residualization/">[Project]</a>
+  </div>
+  <div class="spanner"></div>
+</div>
+
+<div class="paper" id="MVHOR">
+  <img class="paper" src="paper/mvhor.webp" width="560" height="314" alt="" loading="lazy" />
+  <div>
+    <strong>MVHOR: Multi-View Hand-Object Reconstruction with Progressive Sparse Proxy Interaction</strong><br />
+    Tianhao Han, <strong>Pengfei Ren</strong>, Haoyang Zhang, Qianya Wang, Haochen Chang, Liang Xie, Erwei Yin<br />
+    AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, 2027<br />
+    <a href="https://cv.nirc.top/2026/mvhor-multi-view-hand-object-reconstruction-with-progressive-sparse-proxy-interaction/">[Project]</a>
+  </div>
+  <div class="spanner"></div>
+</div>
+
+<div class="paper" id="JudgeAsHumansDo">
+  <img class="paper" src="paper/judge-as-humans-do.webp" width="560" height="348" alt="" loading="lazy" />
+  <div>
+    <strong>Judge as Humans Do: A Multi-Dimensional Human-Perception Benchmark for Dexterous Grasping</strong><br />
+    Yiwen Zhan, <strong>Pengfei Ren</strong>, Haochen Chang, Mingyang Ding, Jingyu Ye, Shunkun Yang<br />
+    AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, 2027<br />
+    <a href="https://cv.nirc.top/2026/judge-as-humans-do-a-multi-dimensional-human-perception-benchmark-for-dexterous-grasping/">[Project]</a>
+  </div>
+  <div class="spanner"></div>
+</div>
+
+<div class="paper" id="HGO-I">
+  <img class="paper" src="paper/hgo-i.webp" width="560" height="339" alt="" loading="lazy" />
+  <div>
+    <strong>HGO-I: Human Motion Guiding Contact with Object for Interaction Sequence Synthesis</strong><br />
+    Shule Gao, Guangsheng Wang, Qi Qi, <strong>Pengfei Ren</strong>, Jianxin Liao<br />
+    AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, 2027<br />
+    <a href="https://cv.nirc.top/2026/hgo-i-human-motion-guiding-contact-with-object-for-interaction-sequence-synthesis/">[Project]</a>
+  </div>
+  <div class="spanner"></div>
+</div>
+
+<div class="paper" id="mm-2026">
+  <img class="paper" src="paper/e3-avatar.webp" width="560" height="309" alt="" loading="lazy" />
+  <div>
+    <strong>E3-Avatar: Efficient, Expressive and Easy-to-use Monocular Gaussian Avatars Reenactment</strong><br />
+    Shule Cao, Hanbo Sun, Guangsheng Wang, Haifeng Sun, Qi Qi, <strong>Pengfei Ren</strong>, Jianxin Liao, Jingyu Wang&#8225;<br />
+    ACM International Conference on Multimedia <strong>(MM, CCF-A)</strong>, 2026<br />
+    <a href="https://cv.nirc.top/2026/e3-avatar-efficient-expressive-and-easy-to-use-monocular-gaussian-avatars-reenactment/">[Project]</a>
+    <a href="https://doi.org/10.1145/3767308.3835180">[Paper]</a>
+  </div>
+  <div class="spanner"></div>
+</div>
+
+<div class="paper" id="DimHand">
+  <img class="paper" src="paper/dimhand.webp" width="542" height="360" alt="" loading="lazy" />
+  <div>
+    <strong>DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions</strong><br />
+    Hanling Zhan, <strong>Pengfei Ren&#8225;</strong>, Haoyang Zhang, Xinyi Wang, Liang Xie, Erwei Yin&#8225;<br />
+    ACM International Conference on Multimedia <strong>(MM, CCF-A)</strong>, 2026<br />
+    <a href="https://hanlingzhan.github.io/DimHand/">[Project]</a>
+    <a href="https://doi.org/10.1145/3767308.3835262">[Paper]</a>
+  </div>
+  <div class="spanner"></div>
+</div>
+
 <div class="paper" id="ClayStone"><img class="paper" src="paper/ClayStone.png" title="Clay-to-Stone: Phase-wise 3D Gaussian Splatting for Monocular Articulated Hand-Object Manipulation Modeling" />
 <div> <strong>Clay-to-Stone: Phase-wise 3D Gaussian Splatting for Monocular Articulated Hand-Object Manipulation Modeling</strong><br />
 Xingyu Liu*, <strong>Pengfei Ren*</strong>, Qi Qi&#8225;, Haifeng Sun&#8225;, Zirui Zhuang, Jianxin Liao, Jingyu Wang&#8225; <br />
