@@ -225,6 +225,24 @@ div.paper pre {
   }
 }
 
+.publications-featured {
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+  padding: 0.75rem;
+  border: 1px solid #cbd9e8;
+  background: #f6f9fc;
+}
+
+.publications-featured h3 {
+  margin-bottom: 0.75rem;
+  color: #244b77;
+}
+
+.publications-featured .paper {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
 .publications-list {
   position: relative;
   max-block-size: var(--publications-window-height, 85rem);
@@ -551,6 +569,40 @@ div.paper pre {
 
 <section class="section" aria-labelledby="confpapers">
 <h2 id="confpapers">Publications (* Co-first Author, &#8225; Corresponding Author)</h2>
+<section class="publications-featured" aria-labelledby="featured-publications">
+<h3 id="featured-publications">Featured Publications</h3>
+
+<div class="paper" id="IPNet"><img class="paper" src="paper/IPNet.png" title="Two Heads are Better than One: Image-Point Cloud Network for Depth-Based 3D Hand Pose Estimation" />
+<div> <strong>Two Heads are Better than One: Image-Point Cloud Network for Depth-Based 3D Hand Pose Estimation</strong><br />
+<strong>Pengfei Ren</strong>, Chenyu Chen, Jiachang Hao, Haifeng Sun, Qi Qi, Jingyu Wang, Jianxin Liao <br />
+AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, <strong><font color="#FF0000">Oral</font></strong>, 2023 <br />
+<strong><font color="#FF0000">Distinguished Paper Award</font></strong> <br />
+<a href='https://github.com/PengfeiRen96/PengfeiRen96.github.io/blob/master/paper/23AAAI-IPNet.pdf'>[PDF]</a>
+<a href='https://github.com/PengfeiRen96/IPNet'>[Code]</a>
+</div>
+<div class="spanner"></div>
+</div>
+
+<div class="paper" id="DIR"><img class="paper" src="paper/SYS.gif" title="Decoupled Iterative Refinement Framework for Interacting Hands Reconstruction from a Single RGB Image" />
+<div> <strong>Decoupled Iterative Refinement Framework for Interacting Hands Reconstruction from a Single RGB Image</strong><br />
+<strong>Pengfei Ren</strong>, Chao Wen, Xiaozheng Zheng, Zhou Xue, Haifeng Sun, Qi Qi, Jingyu Wang, Jianxin Liao <br />
+International Conference on Computer Vision <strong>(ICCV, CCF-A)</strong>, <strong><font color="#FF0000">Oral</font></strong>, 2023 <br />
+<a href='https://arxiv.org/abs/2302.02410'>[PDF]</a>
+<a href='https://github.com/PengfeiRen96/DIR'>[Code]</a>
+<a href='https://pengfeiren96.github.io/DIR/'>[HomePage]</a>
+</div>
+<div class="spanner"></div>
+</div>
+
+<div class="paper" id="RDFNet"><img class="paper" src="paper/RDFNet.png" title="Region-Aware Dynamic Filtering Network for 3D Hand Reconstruction" />
+<div> <strong>Region-Aware Dynamic Filtering Network for 3D Hand Reconstruction</strong><br />
+Yuchen Chen, <strong>Pengfei Ren*</strong>, Jingyu Wang, Haifeng Sun, Qi Qi, Jing Wang, Jianxin Liao <br />
+European Conference on Artificial Intelligence <strong>(ECAI, CCF-B)</strong>, <strong><font color="#FF0000">Oral</font></strong>, 2023 <br />
+<a href='https://www.researchgate.net/publication/374300347_Region-Aware_Dynamic_Filtering_Network_for_3D_Hand_Reconstruction'>[PDF]</a>
+</div>
+<div class="spanner"></div>
+</div>
+</section>
 <div class="publications-list scroll-panel" role="region" aria-label="Publication list" tabindex="0">
 
 <div class="paper" id="aaai-2027">
@@ -810,17 +862,6 @@ AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, 2024 
 <div class="spanner"></div>
 </div>
 
-<div class="paper" id="DIR"><img class="paper" src="paper/SYS.gif" title="Decoupled Iterative Refinement Framework for Interacting Hands Reconstruction from a Single RGB Image" />
-<div> <strong>Decoupled Iterative Refinement Framework for Interacting Hands Reconstruction from a Single RGB Image</strong><br />
-<strong>Pengfei Ren</strong>, Chao Wen, Xiaozheng Zheng, Zhou Xue, Haifeng Sun, Qi Qi, Jingyu Wang, Jianxin Liao <br />
-International Conference on Computer Vision <strong>(ICCV, CCF-A)</strong>, <strong><font color="#FF0000">Oral</font></strong>, 2023 <br />
-<a href='https://arxiv.org/abs/2302.02410'>[PDF]</a>
-<a href='https://github.com/PengfeiRen96/DIR'>[Code]</a>
-<a href='https://pengfeiren96.github.io/DIR/'>[HomePage]</a>
-</div>
-<div class="spanner"></div>
-</div>
-
 <div class="paper" id="HaMuCo"><img class="paper" src="paper/HaMuCo.png" title="HaMuCo: Hand Pose Estimation via Multiview Collaborative Self-Supervised Learning" />
 <div> <strong>HaMuCo: Hand Pose Estimation via Multiview Collaborative Self-Supervised Learning</strong><br />
 Xiaozheng Zheng, Chao Wen, Zhou Xue, <strong>Pengfei Ren</strong>, Jingyu Wang <br />
@@ -828,26 +869,6 @@ International Conference on Computer Vision <strong>(ICCV, CCF-A)</strong>, 2023
 <a href='https://arxiv.org/abs/2302.00988'>[PDF]</a>
 <a href='https://github.com/zxz267/HaMuCo'>[Code]</a>
 <a href='https://zxz267.github.io/HaMuCo/'>[HomePage]</a>
-</div>
-<div class="spanner"></div>
-</div>
-
-<div class="paper" id="RDFNet"><img class="paper" src="paper/RDFNet.png" title="Region-Aware Dynamic Filtering Network for 3D Hand Reconstruction" />
-<div> <strong>Region-Aware Dynamic Filtering Network for 3D Hand Reconstruction</strong><br />
-Yuchen Chen, <strong>Pengfei Ren*</strong>, Jingyu Wang, Haifeng Sun, Qi Qi, Jing Wang, Jianxin Liao <br />
-European Conference on Artificial Intelligence <strong>(ECAI, CCF-B)</strong>, <strong><font color="#FF0000">Oral</font></strong>, 2023 <br />
-<a href='https://www.researchgate.net/publication/374300347_Region-Aware_Dynamic_Filtering_Network_for_3D_Hand_Reconstruction'>[PDF]</a>
-</div>
-<div class="spanner"></div>
-</div>
-	
-<div class="paper" id="IPNet"><img class="paper" src="paper/IPNet.png" title="Two Heads are Better than One: Image-Point Cloud Network for Depth-Based 3D Hand Pose Estimation" />
-<div> <strong>Two Heads are Better than One: Image-Point Cloud Network for Depth-Based 3D Hand Pose Estimation</strong><br />
-<strong>Pengfei Ren</strong>, Chenyu Chen, Jiachang Hao, Haifeng Sun, Qi Qi, Jingyu Wang, Jianxin Liao <br />
-AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, <strong><font color="#FF0000">Oral</font></strong>, 2023 <br />
-<strong><font color="#FF0000">Distinguished Paper Award</font></strong> <br />
-<a href='https://github.com/PengfeiRen96/PengfeiRen96.github.io/blob/master/paper/23AAAI-IPNet.pdf'>[PDF]</a>
-<a href='https://github.com/PengfeiRen96/IPNet'>[Code]</a>
 </div>
 <div class="spanner"></div>
 </div>
