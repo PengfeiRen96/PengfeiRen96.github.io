@@ -107,7 +107,8 @@ div.spanner {
 }
 
 div.paper,
-.news-panel {
+.news-panel,
+.research-demos-content {
   clear: both;
   margin-top: 0.5em;
   margin-bottom: 1em;
@@ -224,6 +225,110 @@ div.paper pre {
   }
 }
 
+.research-demos-intro {
+  color: #555;
+  line-height: 1.5;
+}
+
+.research-demos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.research-demos-nav:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.research-demos-nav button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #d7dce2;
+  border-radius: 50%;
+  background: #fff;
+  color: #244b77;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.research-demos-nav button:not([aria-disabled="true"]):hover {
+  background: #edf4fb;
+  border-color: #a3b9d1;
+}
+
+.research-demos-nav button[aria-disabled="true"] {
+  color: #67727c;
+  background: #f4f5f6;
+  cursor: default;
+}
+
+.research-demos-status {
+  min-width: 3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: #555;
+}
+
+.research-demos-track {
+  display: flex;
+  gap: clamp(0.625rem, 2%, 1.125rem);
+  padding-inline: clamp(1.25rem, 8%, 4.25rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.research-demos-track[data-enhanced] {
+  scrollbar-width: none;
+}
+
+.research-demos-track:focus-visible,
+.research-demos-nav button:focus-visible {
+  outline: 2px solid #1772d0;
+  outline-offset: 2px;
+}
+
+.research-demos-track figure {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.research-demos-track[data-enhanced] figure:not([aria-current="true"]) {
+  opacity: 0.5;
+}
+
+.research-demos-track[data-enhanced] figure:not([aria-current="true"]) figcaption {
+  opacity: 0;
+}
+
+.research-demos-track video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5rem;
+  background: #f1f3f5;
+  object-fit: contain;
+}
+
+.research-demos-track figcaption {
+  padding: 0.6rem 0.125rem 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 #profile {
   min-height: 180px;
   display: flow-root;
@@ -259,8 +364,16 @@ div.paper pre {
     overflow-wrap: anywhere;
   }
 
+  .research-demos-track figcaption {
+    font-size: 1rem;
+  }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .research-demos-track {
+    scroll-behavior: auto;
+  }
+}
 </style>
 
 <link href="http://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css" /><!--<link href='http://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>--><!--<link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>--><!--<link href='http://fonts.googleapis.com/css?family=Yanone+Kaffeesatz' rel='stylesheet' type='text/css'>-->
@@ -367,6 +480,87 @@ div.paper pre {
       drag = undefined;
       history.removeAttribute('data-dragging');
     });
+  })();
+</script>
+
+<section class="section" id="research-demos" aria-labelledby="research-demos-heading">
+  <h2 id="research-demos-heading">Research Demos</h2>
+  <div class="research-demos-content">
+    <div class="research-demos-header">
+      <p class="research-demos-intro">Video demos from recent submissions under review.</p>
+      <div class="research-demos-nav" role="group" aria-label="Browse demo videos" hidden>
+        <button type="button" aria-label="Previous demo" aria-controls="research-demos-track">&#8592;</button>
+        <span class="research-demos-status" role="status"></span>
+        <button type="button" aria-label="Next demo" aria-controls="research-demos-track">&#8594;</button>
+      </div>
+    </div>
+    <div class="research-demos-track" id="research-demos-track" role="group" aria-label="Demo videos" tabindex="0">
+      <figure>
+        <video src="videos/coretarget-results.mp4" poster="videos/coretarget-results.jpg"
+          controls playsinline preload="metadata" aria-labelledby="demo-coretarget"></video>
+        <figcaption id="demo-coretarget">CoRetarget · Contact-Preserving Hand Retargeting</figcaption>
+      </figure>
+      <figure>
+        <video src="videos/free-form-surface-points-results.mp4" poster="videos/free-form-surface-points-results.jpg"
+          controls playsinline preload="metadata" aria-labelledby="demo-surface-points"></video>
+        <figcaption id="demo-surface-points">Free-Form Points for 3D Hand–Object Reconstruction</figcaption>
+      </figure>
+      <figure>
+        <video src="videos/loosehand-results.mp4" poster="videos/loosehand-results.jpg"
+          controls playsinline preload="metadata" aria-labelledby="demo-loosehand"></video>
+        <figcaption id="demo-loosehand">LooseHand · Hand Pose from Loosely Worn IMUs</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<script>
+  (() => {
+    const track = document.querySelector('#research-demos-track');
+    const slides = Array.from(track.children);
+    if (slides.length < 2) return;
+
+    const navigation = document.querySelector('.research-demos-nav');
+    const [previous, next] = navigation.querySelectorAll('button');
+    const status = navigation.querySelector('[role="status"]');
+    let currentIndex = -1;
+
+    function slideSpacing() {
+      return slides[1].offsetLeft - slides[0].offsetLeft;
+    }
+
+    function moveBy(step) {
+      const index = currentIndex + step;
+      if (index < 0 || index >= slides.length) return;
+      track.scrollTo({ left: index * slideSpacing() });
+    }
+
+    function updateCurrentDemo() {
+      const index = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / slideSpacing())));
+      if (index === currentIndex) return;
+
+      if (currentIndex >= 0) {
+        slides[currentIndex].removeAttribute('aria-current');
+        slides[currentIndex].querySelector('video').pause();
+      }
+      currentIndex = index;
+      slides[index].setAttribute('aria-current', 'true');
+      status.textContent = `${index + 1} of ${slides.length}`;
+      previous.setAttribute('aria-disabled', index === 0);
+      next.setAttribute('aria-disabled', index === slides.length - 1);
+    }
+
+    previous.addEventListener('click', () => moveBy(-1));
+    next.addEventListener('click', () => moveBy(1));
+    track.addEventListener('scroll', updateCurrentDemo, { passive: true });
+    track.addEventListener('keydown', (event) => {
+      if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      moveBy(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+
+    updateCurrentDemo();
+    track.setAttribute('data-enhanced', '');
+    navigation.hidden = false;
   })();
 </script>
 
