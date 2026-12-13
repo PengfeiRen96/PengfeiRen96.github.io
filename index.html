@@ -201,7 +201,7 @@ div.paper pre {
   font-size: 0.6875rem;
 }
 
-.news-history {
+.scroll-panel {
   min-block-size: 0;
   overflow-y: auto;
   scrollbar-gutter: stable;
@@ -209,20 +209,35 @@ div.paper pre {
   scrollbar-color: #91a0ae #f3f5f7;
 }
 
-.news-history:focus-visible {
+.scroll-panel:focus-visible {
   outline: 2px solid #1772d0;
   outline-offset: -2px;
 }
 
 @media (pointer: fine) {
-  .news-history[data-draggable] {
+  .scroll-panel[data-draggable] {
     cursor: grab;
   }
 
-  .news-history[data-dragging] {
+  .scroll-panel[data-dragging] {
     cursor: grabbing;
     user-select: none;
   }
+}
+
+.publications-list {
+  position: relative;
+  max-block-size: var(--publications-window-height, 85rem);
+  padding-inline-end: 0.375rem;
+}
+
+.academic-service h3 {
+  margin-bottom: 0.4em;
+}
+
+.academic-service h3:not(:first-child),
+.academic-service p:last-child {
+  margin-top: 0.75em;
 }
 
 .research-demos-intro {
@@ -403,7 +418,7 @@ div.paper pre {
 <img title="Pengfei" style="float: left; padding-left: .01em; height: 140px;" src="pfren.jpg" />
 <div id="profile-details"><span style="line-height: 150%; font-size: 20pt;">Pengfei Ren</span><br />
 <span><strong>Email</strong>: rpf@bupt.edu.cn</span> <br /> 
-<span>Pengfei Ren is a Associate Researcher of the School of Computer Science, Beijing University of Posts and Telecommunications (BUPT, China). Received Ph.D. degree from BUPT in 2023, advised by Prof. Jingyu Wang and Prof. Jianxin Liao. He has won the AAAI Distinguished Paper Award. His main research interests are computer vision, embodied intelligence, and human-computer interaction, especially 3D hand reconstruction and dexterous grasping. He has published more than 40 papers in top conferences and journals, including CVPR/ICCV/ECCV/NIPS/AAAI/MM/IJCAI/TIP, etc.
+<p>Pengfei Ren is an Associate Researcher in the School of Computer Science at Beijing University of Posts and Telecommunications (BUPT). He received his Ph.D. from BUPT in 2023 under the supervision of Prof. Jingyu Wang and Prof. Jianxin Liao. His research spans computer vision, embodied intelligence, and human-computer interaction, with a focus on 3D hand reconstruction and dexterous grasping. He has published more than 50 papers and received an AAAI 2023 Distinguished Paper Award. His recent work includes five papers accepted at AAAI 2027 and two accepted at ACM Multimedia 2026.</p>
 </div>
 </div>
 </div>
@@ -419,7 +434,7 @@ div.paper pre {
   <h2 id="news-heading">News</h2>
   <div class="news-panel">
     <ul class="news-list news-pinned" role="list" aria-label="Pinned news"></ul>
-    <ul class="news-list news-history" role="list" aria-label="News history" tabindex="0">
+    <ul class="news-list news-history scroll-panel" role="list" aria-label="News history" tabindex="0">
       <!-- Add data-pinned to keep an entry visible above the scrolling history. -->
       <li data-pinned><time datetime="2026-12">Dec 2026</time><span>Five papers accepted at <a href="#aaai-2027">AAAI 2027</a>.</span></li>
       <li data-pinned><time datetime="2026-07">Jul 2026</time><span>Two papers accepted at <a href="#mm-2026">ACM MM 2026</a>.</span></li>
@@ -453,36 +468,6 @@ div.paper pre {
     </ul>
   </div>
 </section>
-<script>
-  (() => {
-    const pinned = document.querySelector('.news-pinned');
-    const history = document.querySelector('.news-history');
-    pinned.append(...history.querySelectorAll('[data-pinned]'));
-    history.setAttribute('data-draggable', '');
-
-    let drag;
-    history.addEventListener('pointerdown', (event) => {
-      if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a')) return;
-      if (event.clientX >= history.getBoundingClientRect().left + history.clientWidth) return;
-      if (history.scrollHeight <= history.clientHeight) return;
-
-      drag = { y: event.clientY, scrollTop: history.scrollTop };
-      history.setPointerCapture(event.pointerId);
-      history.setAttribute('data-dragging', '');
-      event.preventDefault();
-    });
-    history.addEventListener('pointermove', (event) => {
-      if (drag && history.hasPointerCapture(event.pointerId)) {
-        history.scrollTop = drag.scrollTop + drag.y - event.clientY;
-      }
-    });
-    history.addEventListener('lostpointercapture', () => {
-      drag = undefined;
-      history.removeAttribute('data-dragging');
-    });
-  })();
-</script>
-
 <section class="section" id="research-demos" aria-labelledby="research-demos-heading">
   <h2 id="research-demos-heading">Research Demos</h2>
   <div class="research-demos-content">
@@ -564,15 +549,15 @@ div.paper pre {
   })();
 </script>
 
-<div style="clear: both;">
-<div class="section">
-<h2 id="confpapers">Publications (* Co-first Author,  &#8225 Corresponding Author)</h2>
+<section class="section" aria-labelledby="confpapers">
+<h2 id="confpapers">Publications (* Co-first Author, &#8225; Corresponding Author)</h2>
+<div class="publications-list scroll-panel" role="region" aria-label="Publication list" tabindex="0">
 
 <div class="paper" id="aaai-2027">
   <img class="paper" src="paper/make-contact-great-again.webp" width="560" height="264" alt="" loading="lazy" />
   <div>
     <strong>Make Contact Great Again: Toward Unified Interaction Prior for Dexterous Grasp Generation</strong><br />
-    Haochen Chang, <strong>Pengfei Ren</strong>, Haoyang Zhang, Tianhao Han, Yiwen Zhan, Liang Xie, Hongbo Chen, Erwei Yin<br />
+    Haochen Chang, <strong>Pengfei Ren&#8225;</strong>, Haoyang Zhang, Tianhao Han, Yiwen Zhan, Liang Xie, Hongbo Chen, Erwei Yin<br />
     AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, 2027<br />
     <a href="https://cv.nirc.top/2026/make-contact-great-again-toward-unified-interaction-prior-for-dexterous-grasp-generation/">[Project]</a>
   </div>
@@ -583,7 +568,7 @@ div.paper pre {
   <img class="paper" src="paper/gpdnet.webp" width="560" height="213" alt="" loading="lazy" />
   <div>
     <strong>GPDNet: Bidirectional Joint-Muscle Alignment via Discrete Global Priors and Prior-Guided Residualization</strong><br />
-    Tengwei Li, <strong>Pengfei Ren</strong>, Chuan Tang, Zhou Xue<br />
+    Tengwei Li, <strong>Pengfei Ren&#8225;</strong>, Chuan Tang, Zhou Xue<br />
     AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, 2027<br />
     <a href="https://cv.nirc.top/2026/gpdnet-bidirectional-joint-muscle-alignment-via-discrete-global-priors-and-prior-guided-residualization/">[Project]</a>
   </div>
@@ -594,7 +579,7 @@ div.paper pre {
   <img class="paper" src="paper/mvhor.webp" width="560" height="314" alt="" loading="lazy" />
   <div>
     <strong>MVHOR: Multi-View Hand-Object Reconstruction with Progressive Sparse Proxy Interaction</strong><br />
-    Tianhao Han, <strong>Pengfei Ren</strong>, Haoyang Zhang, Qianya Wang, Haochen Chang, Liang Xie, Erwei Yin<br />
+    Tianhao Han, <strong>Pengfei Ren&#8225;</strong>, Haoyang Zhang, Qianya Wang, Haochen Chang, Liang Xie, Erwei Yin<br />
     AAAI Conference on Artificial Intelligence <strong>(AAAI, CCF-A)</strong>, 2027<br />
     <a href="https://cv.nirc.top/2026/mvhor-multi-view-hand-object-reconstruction-with-progressive-sparse-proxy-interaction/">[Project]</a>
   </div>
@@ -657,17 +642,17 @@ IEEE Conference on Computer Vision and Pattern Recognition <strong>(CVPR, CCF-A)
 <div class="spanner"></div>
 </div>
 
-<div class="paper" id="MGDHand"><img class="paper" src="paper/MGDHand.png" title="MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework" />
-<div> <strong>MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework</strong><br />
+<div class="paper" id="MGDHand"><img class="paper" src="paper/MGDHand.png" title="MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs" />
+<div> <strong>MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs</strong><br />
 Xinyi Wang, <strong>Pengfei Ren&#8225;</strong>, Haoyang Zhang&#8225;, Hanling Zhan, Yingxi Li, Liang Xie, Yue Gao, Erwei Yin <br />
 IEEE Conference on Computer Vision and Pattern Recognition <strong>(CVPR, CCF-A)</strong>, 2026 <br />
-<a href=''>[PDF]</a>
+<a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_MGDHand_Multi-Granularity_Prior-to-Inertial_Distillation_Framework_for_Sequential_3D_Hand_Pose_CVPR_2026_paper.pdf">[PDF]</a>
 </div>
 <div class="spanner"></div>
 </div>
 
-<div class="paper" id="OMGBench"><img class="paper" src="paper/OMGBench.png" title="OMG-Bench: A New Challenging Benchmark for Skeleton-based Online Micro Gesture Recognition" />
-<div> <strong>OMG-Bench: A New Challenging Benchmark for Skeleton-based Online Micro Gesture Recognition</strong><br />
+<div class="paper" id="OMGBench"><img class="paper" src="paper/OMGBench.png" title="OMG-Bench: A New Challenging Benchmark for Skeleton-based Online Micro Hand Gesture Recognition" />
+<div> <strong>OMG-Bench: A New Challenging Benchmark for Skeleton-based Online Micro Hand Gesture Recognition</strong><br />
 Haochen Chang, <strong>Pengfei Ren&#8225;</strong>, Buyuan Zhang, Da Li, Tianhao Han, Haoyang Zhang, Liang Xie, Hongbo Chen, Erwei Yin&#8225; <br />
 IEEE Conference on Computer Vision and Pattern Recognition <strong>(CVPR, CCF-A)</strong>, <strong><font color="#FF0000">Highlight</font></strong>, 2026 <br />
 <a href='https://omg-bench.github.io/'>[Code]</a>
@@ -676,11 +661,11 @@ IEEE Conference on Computer Vision and Pattern Recognition <strong>(CVPR, CCF-A)
 <div class="spanner"></div>
 </div>
 
-<div class="paper" id="TCCA"><img class="paper" src="paper/TCCA.png" title="A Temporal and Content Co-Awareness Latent Diffusion for Controllable Hand" />
-<div> <strong>A Temporal and Content Co-Awareness Latent Diffusion for Controllable Hand</strong><br />
+<div class="paper" id="TCCA"><img class="paper" src="paper/TCCA.png" title="A Temporal and Content Co-Awareness Latent Diffusion for Controllable Hand Image Generation" />
+<div> <strong>A Temporal and Content Co-Awareness Latent Diffusion for Controllable Hand Image Generation</strong><br />
 Shuang Hao*, <strong>Pengfei Ren*</strong>, Haifeng Sun&#8225;, Ting Pan, Qi Qi, Lei Zhang, Cong Liu, Jianxin Liao, Jingyu Wang&#8225; <br />
 IEEE Conference on Computer Vision and Pattern Recognition <strong>(CVPR, CCF-A)</strong>, 2026 <br />
-<a href=''>[PDF]</a>
+<a href="https://cvpr.thecvf.com/virtual/2026/poster/38689">[CVPR]</a>
 </div>
 <div class="spanner"></div>
 </div>
@@ -969,14 +954,62 @@ British Machine Vision Virtual Conference  <strong>(BMVC, CCF-C)</strong>, 2019<
 </div>
 
 </div>
-</div>
+</section>
+<script>
+  (() => {
+    const pinned = document.querySelector('.news-pinned');
+    const newsHistory = document.querySelector('.news-history');
+    pinned.append(...newsHistory.querySelectorAll('[data-pinned]'));
 
+    document.querySelectorAll('.scroll-panel').forEach((panel) => {
+      panel.setAttribute('data-draggable', '');
+      let drag;
+      panel.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a')) return;
+        if (event.clientX >= panel.getBoundingClientRect().left + panel.clientWidth) return;
+        if (panel.scrollHeight <= panel.clientHeight) return;
+
+        drag = { y: event.clientY, scrollTop: panel.scrollTop };
+        panel.focus({ preventScroll: true });
+        panel.setPointerCapture(event.pointerId);
+        panel.setAttribute('data-dragging', '');
+        event.preventDefault();
+      });
+      panel.addEventListener('pointermove', (event) => {
+        if (drag && panel.hasPointerCapture(event.pointerId)) {
+          panel.scrollTop = drag.scrollTop + drag.y - event.clientY;
+        }
+      });
+      panel.addEventListener('lostpointercapture', () => {
+        drag = undefined;
+        panel.removeAttribute('data-dragging');
+      });
+    });
+
+    const publications = document.querySelector('.publications-list');
+    const visiblePaperCount = 10;
+    const firstHiddenPaper = publications.children[visiblePaperCount];
+    if (!firstHiddenPaper) return;
+
+    const updatePublicationsHeight = () => {
+      publications.style.setProperty('--publications-window-height', `${firstHiddenPaper.offsetTop}px`);
+    };
+
+    updatePublicationsHeight();
+    const resizeObserver = new ResizeObserver(updatePublicationsHeight);
+    resizeObserver.observe(publications);
+    for (const paper of Array.from(publications.children).slice(0, visiblePaperCount)) {
+      resizeObserver.observe(paper);
+    }
+  })();
+</script>
 
 <div style="clear: both;">
 <div class="section">
-<h2 id="confpapers">Honors and Awards</h2>
+<h2 id="honors">Honors and Awards</h2>
 <div class="paper">
 <ul>
+<li><font color="#FF0000"><strong>First Prize, Technology Invention Award, China Society of Image and Graphics (CSIG), 2025</strong></font></li>
 <li>  <font color="#FF0000"> <strong> The Outstanding Ph.D. thesis of China Education Society of Electronic (CESE), 2024 </strong></font> </li>
 <li>  <font color="#FF0000"> <strong> The Outstanding Ph.D. thesis of Beijing University of Posts and Telecommunications (BUPT), 2023 </strong></font> </li>
 <li>  <font color="#FF0000"> <strong> The Distinguished Paper Award of AAAI, 2023 </strong></font> </li>
@@ -989,17 +1022,21 @@ British Machine Vision Virtual Conference  <strong>(BMVC, CCF-C)</strong>, 2019<
 
 <div style="clear: both;">
 <div class="section">
-<h2 id="confpapers">Academic Service</h2>
-<div class="paper">
+<h2 id="academic-service">Academic Service</h2>
+<div class="paper academic-service">
+<h3>Journal Reviewer</h3>
 <ul>
-<p><strong><font size="5"> Journals</font></p></strong>
-<p><font size="5"> IEEE Transaction on Image Processing (TIP)</font></p>
-<p><font size="5"> IEEE Transactions on Multimedia (TMM)</font></p>
-<p><font size="5"> IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</font></p>
-<p><font size="5"> Neurocomputing </font></p>
-<p><strong><font size="5"> Conferences</font></p></strong>
-<p><font size="5">CVPR, ICCV, ECCV, AAAI, ISMAR, etc.</font></p>
+<li>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</li>
+<li>Pattern Recognition (PR)</li>
+<li>International Journal of Computer Vision (IJCV)</li>
+<li>IEEE Transactions on Image Processing (TIP)</li>
+<li>IEEE Transactions on Multimedia (TMM)</li>
+<li>IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</li>
+<li>Neurocomputing</li>
 </ul>
+<h3>Conference Reviewer</h3>
+<p>CVPR, ICCV, ECCV, AAAI, ISMAR, ICLR, ICML, NeurIPS (NIPS), IJCAI</p>
+<p><strong>AAAI Senior Program Committee (SPC) Member</strong></p>
 </div>
 </div>
 </div>
@@ -1032,7 +1069,7 @@ British Machine Vision Virtual Conference  <strong>(BMVC, CCF-C)</strong>, 2019<
 
 
 <div style="clear:both;">
-<p align="right"><font size="5">Last Updated on June, 2023</a></font></p>
+<p align="right"><font size="5">Last Updated in December 2026</font></p>
 <p align="right"><font size="5">Published with <a href='https://pages.github.com/'>GitHub Pages</a></font></p>
 </div>
 
