@@ -366,6 +366,15 @@ div.paper pre {
   line-height: 1.4;
 }
 
+.demo-highlight {
+  display: block;
+  margin-top: 0.25rem;
+  color: #46596c;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
 #profile {
   min-height: 180px;
   display: flow-root;
@@ -505,23 +514,35 @@ div.paper pre {
     <div class="research-demos-track" id="research-demos-track" role="group" aria-label="Demo videos" tabindex="0">
       <figure>
         <video src="videos/coretarget-results.mp4" poster="videos/coretarget-results.jpg"
-          controls playsinline preload="metadata" aria-labelledby="demo-coretarget"></video>
-        <figcaption id="demo-coretarget">CoRetarget · Contact-Preserving Hand Retargeting</figcaption>
+          controls playsinline preload="metadata" aria-labelledby="demo-coretarget" aria-describedby="demo-coretarget-highlight"></video>
+        <figcaption>
+          <span id="demo-coretarget">CoRetarget · Contact-Preserving Hand Retargeting</span>
+          <span class="demo-highlight" id="demo-coretarget-highlight">CoRetarget preserves fingertip contact as the Wuji Hand reproduces subtle human gestures.</span>
+        </figcaption>
       </figure>
       <figure>
         <video src="videos/dexterous-grasping.mp4" poster="videos/dexterous-grasping.jpg"
-          controls playsinline preload="metadata" aria-labelledby="demo-grasping"></video>
-        <figcaption id="demo-grasping">Real-World Dexterous Grasping Across 10 Objects</figcaption>
+          controls playsinline preload="metadata" aria-labelledby="demo-grasping" aria-describedby="demo-grasping-highlight"></video>
+        <figcaption>
+          <span id="demo-grasping">Real-World Dexterous Grasping Across 10 Objects</span>
+          <span class="demo-highlight" id="demo-grasping-highlight">The same robotic hand adjusts its grip to lift objects ranging from a soft toy to a rigid can.</span>
+        </figcaption>
       </figure>
       <figure>
         <video src="videos/free-form-surface-points-results.mp4" poster="videos/free-form-surface-points-results.jpg"
-          controls playsinline preload="metadata" aria-labelledby="demo-surface-points"></video>
-        <figcaption id="demo-surface-points">Free-Form Points for 3D Hand–Object Reconstruction</figcaption>
+          controls playsinline preload="metadata" aria-labelledby="demo-surface-points" aria-describedby="demo-surface-points-highlight"></video>
+        <figcaption>
+          <span id="demo-surface-points">Free-Form Points for 3D Hand–Object Reconstruction</span>
+          <span class="demo-highlight" id="demo-surface-points-highlight">The reconstruction preserves thin shapes and tracks where fingers touch moving objects.</span>
+        </figcaption>
       </figure>
       <figure>
         <video src="videos/loosehand-results.mp4" poster="videos/loosehand-results.jpg"
-          controls playsinline preload="metadata" aria-labelledby="demo-loosehand"></video>
-        <figcaption id="demo-loosehand">LooseHand · Hand Pose from Loosely Worn IMUs</figcaption>
+          controls playsinline preload="metadata" aria-labelledby="demo-loosehand" aria-describedby="demo-loosehand-highlight"></video>
+        <figcaption>
+          <span id="demo-loosehand">LooseHand · Hand Pose from Loosely Worn IMUs</span>
+          <span class="demo-highlight" id="demo-loosehand-highlight">LooseHand tracks individual finger movements in real time even when the IMUs fit loosely.</span>
+        </figcaption>
       </figure>
     </div>
   </div>
