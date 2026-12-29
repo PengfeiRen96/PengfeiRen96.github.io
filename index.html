@@ -440,7 +440,7 @@ div.paper pre {
 <img title="Pengfei" style="float: left; padding-left: .01em; height: 140px;" src="pfren.jpg" />
 <div id="profile-details"><span style="line-height: 150%; font-size: 20pt;">Pengfei Ren</span><br />
 <span><strong>Email</strong>: rpf@bupt.edu.cn</span> <br /> 
-<p>Pengfei Ren is an Associate Researcher in the School of Computer Science at Beijing University of Posts and Telecommunications (BUPT). He received his Ph.D. from BUPT in 2023 under the supervision of Prof. Jingyu Wang and Prof. Jianxin Liao. His research spans computer vision, embodied intelligence, and human-computer interaction, with a focus on 3D hand reconstruction and dexterous grasping. He has published more than 50 papers and received an AAAI 2023 Distinguished Paper Award. His recent work includes five papers accepted at AAAI 2027 and two accepted at ACM Multimedia 2026.</p>
+<p>Pengfei Ren is an Associate Researcher in the School of Computer Science at Beijing University of Posts and Telecommunications (BUPT). He received his Ph.D. from BUPT in 2023 under the supervision of Prof. Jingyu Wang and Prof. Jianxin Liao. His research spans computer vision, embodied intelligence, and human-computer interaction, with a focus on 3D hand reconstruction and dexterous grasping. He has published more than 50 papers and received an AAAI 2023 Distinguished Paper Award. His recent work includes UniHOI at ICLR 2027, five papers at AAAI 2027, and two at ACM Multimedia 2026.</p>
 </div>
 </div>
 </div>
@@ -458,6 +458,7 @@ div.paper pre {
     <ul class="news-list news-pinned" role="list" aria-label="Pinned news"></ul>
     <ul class="news-list news-history scroll-panel" role="list" aria-label="News history" tabindex="0">
       <!-- Add data-pinned to keep an entry visible above the scrolling history. -->
+      <li data-pinned><time datetime="2026-12">Dec 2026</time><span>UniHOI accepted at <a href="#iclr-2027">ICLR 2027</a>.</span></li>
       <li data-pinned><time datetime="2026-12">Dec 2026</time><span>Five papers accepted at <a href="#aaai-2027">AAAI 2027</a>.</span></li>
       <li data-pinned><time datetime="2026-07">Jul 2026</time><span>Two papers accepted at <a href="#mm-2026">ACM MM 2026</a>.</span></li>
       <li><time datetime="2026-04">Apr 2026</time><span><strong>Three papers selected as CVPR 2026 Highlights.</strong></span></li>
@@ -494,7 +495,7 @@ div.paper pre {
   <h2 id="research-demos-heading">Research Demos</h2>
   <div class="research-demos-content">
     <div class="research-demos-header">
-      <p class="research-demos-intro">Video demos from recent submissions under review.</p>
+      <p class="research-demos-intro">Hand motion, robotic grasping, and 3D reconstruction.</p>
       <div class="research-demos-nav" role="group" aria-label="Browse demo videos" hidden>
         <button type="button" aria-label="Previous demo" aria-controls="research-demos-track">&#8592;</button>
         <span class="research-demos-status" role="status"></span>
@@ -506,6 +507,11 @@ div.paper pre {
         <video src="videos/coretarget-results.mp4" poster="videos/coretarget-results.jpg"
           controls playsinline preload="metadata" aria-labelledby="demo-coretarget"></video>
         <figcaption id="demo-coretarget">CoRetarget · Contact-Preserving Hand Retargeting</figcaption>
+      </figure>
+      <figure>
+        <video src="videos/dexterous-grasping.mp4" poster="videos/dexterous-grasping.jpg"
+          controls playsinline preload="metadata" aria-labelledby="demo-grasping"></video>
+        <figcaption id="demo-grasping">Real-World Dexterous Grasping Across 10 Objects</figcaption>
       </figure>
       <figure>
         <video src="videos/free-form-surface-points-results.mp4" poster="videos/free-form-surface-points-results.jpg"
@@ -600,6 +606,17 @@ International Conference on Computer Vision <strong>(ICCV, CCF-A)</strong>, <str
 
 </div>
 <div class="publications-list scroll-panel" role="region" aria-label="Publication list" tabindex="0">
+
+<div class="paper" id="iclr-2027">
+  <img class="paper" src="paper/unihoi.webp" width="560" height="255" alt="" loading="lazy" />
+  <div>
+    <strong>UniHOI: Video and Motion Co-Generation via a Unified Latent Space for Hand-Object Interaction</strong><br />
+    Shuang Hao, <strong>Pengfei Ren</strong>, Haifeng Sun, Mengxin Li, Qi Qi, Lei Zhang, Cong Liu, Jianxin Liao, Jingyu Wang<br />
+    International Conference on Learning Representations <strong>(ICLR, CCF-A)</strong>, 2027<br />
+    <a href="https://cv.nirc.top/2026/unihoi-video-and-motion-co-generation-via-a-unified-latent-space-for-hand-object-interaction/">[Project]</a>
+  </div>
+  <div class="spanner"></div>
+</div>
 
 <div class="paper" id="aaai-2027">
   <img class="paper" src="paper/make-contact-great-again.webp" width="560" height="264" alt="" loading="lazy" />
